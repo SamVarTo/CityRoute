@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OptiRuta — Optimización de Rutas</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────────────────────── -->
+  <header>
+    <div class="header-left">
+      <span class="logo">🚚 OptiRuta</span>
+      <span class="subtitle">Sistema de Optimización de Rutas</span>
+    </div>
+    <div class="header-right">
+      <span id="status-badge" class="badge badge-idle">Listo</span>
+    </div>
+  </header>
+
+  <!-- ── LAYOUT PRINCIPAL ───────────────────────────────────── -->
+  <div class="layout">
+
+    <!-- PANEL IZQUIERDO -->
+    <aside class="panel">
+
+      <!-- Modo de interacción -->
+      <section class="panel-section">
+        <h3>Agregar en mapa</h3>
+        <div class="btn-group">
+          <button id="btn-add-client" class="btn btn-primary" onclick="setModo('cliente')">
+            📍 Cliente
+          </button>
+          <button id="btn-add-depot" class="btn btn-secondary" onclick="setModo('deposito')">
+            🏭 Depósito
+          </button>
+          <button class="btn btn-ghost" onclick="setModo(null)">✋ Mover</button>
+        </div>
+        <p class="hint" id="hint-text">Haz clic en el mapa para agregar un cliente</p>
+      </section>
+
+      <!-- Vehículos -->
+      <section class="panel-section">
+        <h3>Vehículos</h3>
+        <div id="vehiculos-list"></div>
+        <button class="btn btn-ghost btn-sm" onclick="agregarVehiculo()">+ Agregar vehículo</button>
+      </section>
+
+      <!-- Clientes -->
+      <section class="panel-section">
+        <h3>Clientes (<span id="count-clientes">0</span>)</h3>
+        <div id="clientes-list" class="items-list"></div>
+      </section>
+
+      <!-- Acciones -->
+      <section class="panel-section">
+        <h3>Ejecutar Algoritmos</h3>
+        <button class="btn btn-green" onclick="ejecutarGreedy()">⚡ Voraz (Greedy)</button>
+        <button class="btn btn-red" onclick="ejecutarBacktracking()">🔍 Backtracking</button>
+        <button class="btn btn-purple" onclick="ejecutarDP()">🧮 DP Mochila</button>
+        <button class="btn btn-orange" onclick="ejecutarComparar()">⚖️ Comparar ambos</button>
+        <hr />
+        <button class="btn btn-ghost btn-sm" onclick="cargarDemo()">📦 Cargar ejemplo</button>
+        <button class="btn btn-ghost btn-sm" onclick="limpiarTodo()">🗑️ Limpiar todo</button>
+      </section>
+
+    </aside>
+
+    <!-- MAPA -->
+    <main class="map-container">
+      <div id="map"></div>
+      <div id="map-mode-indicator" class="mode-indicator hidden">Modo: —</div>
+    </main>
+
+    <!-- PANEL DERECHO: Resultados -->
+    <aside class="panel panel-results">
+      <section class="panel-section">
+        <h3>Resultados</h3>
+        <div id="results-empty" class="empty-state">Ejecuta un algoritmo para ver resultados</div>
+        <div id="results-content" class="hidden"></div>
+      </section>
+
+      <section class="panel-section">
+        <h3>Árbol de Exploración</h3>
+        <div id="tree-log" class="log-box">
+          <span class="log-empty">Ejecuta Backtracking para ver la exploración</span>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h3>Métricas</h3>
+        <table id="metrics-table" class="metrics-table">
+          <thead><tr><th>Métrica</th><th>Voraz</th><th>Backtracking</th></tr></thead>
+          <tbody>
+            <tr><td>Distancia total</td><td id="m-dist-g">—</td><td id="m-dist-b">—</td></tr>
+            <tr><td>Tiempo (ms)</td><td id="m-time-g">—</td><td id="m-time-b">—</td></tr>
+            <tr><td>Estados explorados</td><td id="m-states-g">—</td><td id="m-states-b">—</td></tr>
+            <tr><td>Podas realizadas</td><td id="m-prune-g">—</td><td id="m-prune-b">—</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </aside>
+
+  </div>
+
+  <!-- Modal para nuevo cliente -->
+  <div id="modal-cliente" class="modal hidden">
+    <div class="modal-content">
+      <h3>Nuevo Cliente</h3>
+      <label>Nombre</label>
+      <input type="text" id="modal-nombre" placeholder="Ej: Cliente Centro" />
+      <label>Demanda (kg)</label>
+      <input type="number" id="modal-demanda" value="10" min="1" max="100" />
+      <label>Prioridad</label>
+      <select id="modal-prioridad">
+        <option value="1">1 — Baja</option>
+        <option value="2" selected>2 — Media</option>
+        <option value="3">3 — Alta</option>
+      </select>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="confirmarCliente()">Agregar</button>
+        <button class="btn btn-ghost" onclick="cancelarModal()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
