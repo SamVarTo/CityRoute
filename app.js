@@ -1,5 +1,5 @@
 /**
- * app.js — RouteForge UI Controller
+ * app.js — CityRoute UI Controller
  * Handles map (Leaflet + OSM), geocoding (Nominatim),
  * route drawing, and UI state management.
  */
@@ -10,7 +10,7 @@
    APP STATE
    ═══════════════════════════════════════════════ */
 const App = {
-  empresa: new EmpresaLogistica("RouteForge Logistics"),
+  empresa: new EmpresaLogistica("CityRoute Logistics"),
   map: null,
   markers: { depot: null, orders: [], routes: [] },
   currentPanel: "pedidos",
@@ -118,9 +118,9 @@ function drawRoute(ruta, colorOverride = null) {
   const latlngs = ruta.puntos.map((p) => [p.lat, p.lng]);
 
   const line = L.polyline(latlngs, {
-    color,
-    weight: 3,
-    opacity: 0.85,
+    color: "#7c3aed",
+    weight: 6,
+    opacity: 0.95,
     dashArray: ruta.algoritmo === "voraz" ? "8,4" : null,
   }).addTo(App.map);
 
@@ -804,7 +804,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderPedidosList();
   setStatus("Sistema listo");
   showToast(
-    "RouteForge iniciado — Haz clic en el mapa para agregar puntos",
+    "CityRoute iniciado — Haz clic en el mapa para agregar puntos",
     "info",
     4000,
   );

@@ -1,5 +1,5 @@
 /**
- * algorithms.js — RouteForge CVRP Engine
+ * algorithms.js — CityRoute CVRP Engine
  * Implements: Backtracking+Pruning, Greedy Nearest Neighbor,
  *             Knapsack DP, Dijkstra (adjacency matrix), Kruskal MST,
  *             Divide & Conquer sorting.
